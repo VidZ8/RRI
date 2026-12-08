@@ -35,14 +35,14 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 |---|----------|------|---------|----------|
 | 1 | Premikanje | WASD ali puščice, Shift za sprint | 320 px/s (sprint ×1.6 = 512 px/s), diagonala normalizirana, ne gre čez rob canvasa | player se gladko premika po zaslonu, med sprintom se izpiše "SPRINT" |
 | 2 | Streljanje | miška (merjenje) + levi klik, drži za neprekinjeno streljanje | krogla 8 × 8 px leti 640 px/s od središča igralca v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu, zidu ali zadetku | rumena krogla, križec na poziciji miške, zadeti zombi za trenutek pobeli (zvok strela kasneje) |
-| 3 | Škoda / HP | stik z zombijem | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | HP v HUD se zmanjša, igralec utripa |
+| 3 | Škoda / HP | stik z zombijem | igralec ima 50 HP, ob stiku izgubi 10 HP, nato je 1 s nepremagljiv (`HURT_COOLDOWN`) | palica HP v HUD se skrajša (pod 40 % postane rdeča), igralec je med nepremagljivostjo rdeč |
 | 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | Ko pade zadnji nasprotnik, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | v HUD napiše številko novega vala |
 | 5 | Točke | premagan nasprotnik | +10 za navadnega, +25 za hitrega | „+10“ se pokaže nad premaganim nasprotnikom, score v kotu se poveča |
 
 ## 5. Igralec
 
 - Velikost / hitrost (začetne vrednosti): 32 × 32 px, 320 px/s, sprint ×1.6
-- Zdravje:
+- Zdravje: 50 HP, −10 HP ob stiku s sovražnikom, 1 s nepremagljivosti po zadetku
 - Orožje / cooldown: pištola, krogla 640 px/s, cooldown 0,3 s
 - Omejitve:
 
@@ -63,7 +63,7 @@ Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
 - Score:
 - Valovi / sobe:
 - Kako se otežuje:
-- Win condition (če obstaja) / lose condition: ko izgubiš vsa 3 srca, se igra konča in prikaže dosežen score
+- Win condition (če obstaja) / lose condition: ko HP pade na 0, se igra ustavi in prikaže napis "KONEC IGRE"; s tipko R začneš znova brez osvežitve strani
 
 ## 8. Stanja igre
 
@@ -115,6 +115,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | 8. 12. 2026 | Teden 3: stanje igre PLAYING / PAUSED (§8) |
 | 8. 12. 2026 | Teden 4: arena s 3 ovirami (§6), dummy sovražnik |
 | 8. 12. 2026 | Teden 5: streljanje proti miški (§4, §5) |
+| 8. 12. 2026 | Teden 6: HP 50, škoda 10, hurt cooldown 1 s, GAME_OVER + R (§4, §5, §7) |
 | | |
 
 ## AI refleksija (teden 1)

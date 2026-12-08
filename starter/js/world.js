@@ -1,5 +1,3 @@
-import { PLAYER_COLOR, PLAYER_SIZE, PLAYER_SPEED } from "./config.js";
-
 export const world = {
   canvas: null,
   ctx: null,
@@ -23,15 +21,4 @@ export function attachCanvas(canvas) {
   world.H = canvas.height;
   world.mouse.x = world.W / 2;
   world.mouse.y = world.H / 2;
-
-  // --- Igralec --------------------------------------------------------------
-  // Kasneje: sprite namesto fillRect; hitrost boš uravnaval v vajah.
-  world.player = {
-    x: world.W / 2 - PLAYER_SIZE / 2,
-    y: world.H / 2 - PLAYER_SIZE / 2,
-    w: PLAYER_SIZE,
-    h: PLAYER_SIZE,
-    speed: PLAYER_SPEED,
-    color: PLAYER_COLOR,
-  };
 }

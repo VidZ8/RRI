@@ -1,4 +1,4 @@
-# Last Stand — P16 teden 5
+# Last Stand — P16 teden 6
 
 Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
@@ -24,6 +24,7 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 | P | pavza / nadaljuj |
 | miška | merjenje (križec) |
 | levi klik (drži) | strel proti miški, cooldown 0.3 s |
+| R | igraj znova |
 
 ## Game loop
 
@@ -31,7 +32,14 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka v ozadju igralec ne skoči).
 `update` premika svet samo v stanju `PLAYING`, `draw` samo riše.
 
-## Kaj je novega v tednu 5
+## Kaj je novega v tednu 6
+
+- Igralec ima 50 HP, palica HP zgoraj levo se ob zadetku skrajša.
+- Stik s sovražnikom odvzame 10 HP, nato je igralec 1 s nepremagljiv (`hurtTimer`) in obarvan rdeče.
+- Pri 0 HP stanje `GAME_OVER`: svet se ustavi, na platnu piše "KONEC IGRE".
+- Tipka R pokliče `resetGame` in igra se začne znova brez F5.
+
+## Teden 5
 
 - Miška v koordinatah canvasa (`mouseOnCanvas` z `getBoundingClientRect`), križec na poziciji miške.
 - Strel proti miški v `js/bullets.js`: smer od središča igralca, enotski vektor, 640 px/s.
@@ -64,12 +72,12 @@ Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka
 | `js/config.js` | števila (igralec, sprint, krogle) in ovire `walls` |
 | `js/world.js` | skupno stanje: canvas, stanje igre, igralec, sovražniki, tipke |
 | `js/input.js` | tipkovnica → `world.keys`, miška → `world.mouse` |
-| `js/player.js` | `updatePlayer(dt)` |
+| `js/player.js` | `resetPlayer`, `updatePlayer(dt)`, `hurtTimer` |
 | `js/collision.js` | `aabbOverlap`, `hitsWall`, `moveWithWalls`, clamp |
-| `js/enemies.js` | dummy sovražnik v `world.enemies` |
+| `js/enemies.js` | dummy sovražnik, škoda ob stiku (`updateEnemies`) |
 | `js/bullets.js` | `shoot`, `updateBullets` |
 | `js/render.js` | `draw()` |
-| `js/game.js` | zagon, `update(dt)` in game loop |
+| `js/game.js` | `resetGame`, `update(dt)` in game loop |
 
 ## Avtor
 

@@ -7,14 +7,23 @@
  */
 import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
-import { updatePlayer } from "./player.js";
-import { spawnDummyEnemy } from "./enemies.js";
+import { resetPlayer, updatePlayer } from "./player.js";
+import { spawnDummyEnemy, updateEnemies } from "./enemies.js";
 import { shoot, updateBullets } from "./bullets.js";
 import { draw } from "./render.js";
 
+function resetGame() {
+  world.player = resetPlayer();
+  world.bullets = [];
+  world.enemies = [];
+  world.shotTimer = 0;
+  world.state = "PLAYING";
+  spawnDummyEnemy();
+}
+
 attachCanvas(document.getElementById("game"));
-bindInput();
-spawnDummyEnemy();
+bindInput(resetGame);
+resetGame();
 
 function update(dt) {
   if (world.state !== "PLAYING") return;
@@ -24,6 +33,7 @@ function update(dt) {
   if (world.shotTimer > 0) world.shotTimer -= dt;
   if (world.mouse.down && world.shotTimer <= 0) shoot();
   updateBullets(dt);
+  updateEnemies();
 }
 
 // --- Game loop (delta time) -----------------------------------------------

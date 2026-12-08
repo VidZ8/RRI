@@ -17,7 +17,7 @@ function mouseOnCanvas(e) {
   world.mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
 }
 
-export function bindInput() {
+export function bindInput(resetGame) {
   window.addEventListener("keydown", (e) => {
     const dir = dirFromKey(e.key);
     if (dir) {
@@ -29,6 +29,7 @@ export function bindInput() {
       if (world.state === "PLAYING") world.state = "PAUSED";
       else if (world.state === "PAUSED") world.state = "PLAYING";
     }
+    if (e.key.toLowerCase() === "r" && !e.repeat) resetGame();
   });
 
   window.addEventListener("keyup", (e) => {

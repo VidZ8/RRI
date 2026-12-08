@@ -2,6 +2,9 @@ export const PLAYER_SPEED = 320; // piksli na sekundo (delta-time)
 export const PLAYER_SIZE = 32;
 export const PLAYER_COLOR = "#00FFFF";
 export const SPRINT_MULTIPLIER = 1.6;
+export const PLAYER_MAX_HP = 50;
+export const CONTACT_DAMAGE = 10;
+export const HURT_COOLDOWN = 1.0;
 
 export const walls = [
   { x: 140, y: 150, w: 200, h: 28 },

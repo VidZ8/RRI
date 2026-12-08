@@ -1,0 +1,28 @@
+Korak 1 - HP:
+Igralec ima hp in maxHp = 50 (PLAYER_MAX_HP v config.js). V render.js se zgoraj levo riše palica: temno ozadje, nanj zelen pravokotnik širine 160 * (hp / maxHp). Ko HP pade pod 40 %, palica postane rdeča. Poleg je še besedilo "30 / 50".
+
+Korak 2 - škoda in hurtTimer:
+Nevarnost je dummy sovražnik. updateEnemies v enemies.js preveri aabbOverlap(igralec, sovražnik); če je hurtTimer <= 0, odšteje CONTACT_DAMAGE (10 HP) in nastavi hurtTimer = HURT_COOLDOWN (1 s). hurtTimer se v updatePlayer vsak frejm zmanjša za dt. Dokler je hurtTimer > 0, je igralec rdeč.
+Test: ko stojim na sovražniku, izgubim 10 HP na sekundo in umrem po ~4 s (50 -> 40 -> 30 -> 20 -> 10 -> 0), ne v nekaj frejmih.
+
+Korak 3 - GAME_OVER:
+Ko hp <= 0, se hp nastavi na 0 in state na "GAME_OVER". update takoj vrne, zato se premik, streljanje in škoda ustavijo. draw nariše temen overlay in "KONEC IGRE / R - igraj znova".
+resetGame v game.js: nov igralec (resetPlayer: polni HP, začetna pozicija, hurtTimer = 0), prazne krogle, shotTimer = 0, nov dummy sovražnik, state = "PLAYING". Tipka R v input.js pokliče resetGame.
+Test: umrl sem, pritisnil R in igral znova brez osvežitve strani.
+
+Korak 4 - robni primeri:
+[x] V GAME_OVER ni škode, ker update ne kliče updateEnemies.
+[x] Ovire, clamp in sovražnik hkrati delujejo normalno.
+[x] Med pavzo ni škode, ker update v PAUSED takoj vrne.
+
+Korak 5 - sprememba številk:
+maxHp je 50 in škoda 10, torej 5 zadetkov do smrti, HURT_COOLDOWN je 1 s. To se ujema z GDD. Pri cooldownu 0.3 s bi igralec ob stiku umrl v ~1.5 s, kar je pretežko; pri 2 s pa bi skoraj lahko stal na sovražniku, kar je prelahko. 1 s da dovolj časa, da pobegneš.
+
+Refleksija:
+1. 50 HP in HURT_COOLDOWN 1 s - 5 zadetkov, med vsakim 1 s, da igralec lahko pobegne.
+2. Brez hurtTimer bi igralec izgubil 10 HP vsak frejm, pri 60 FPS torej 600 HP na sekundo, in bi umrl takoj ob dotiku.
+3. resetGame ponastavi igralca (HP, pozicija, hurtTimer), krogle, shotTimer, sovražnika in stanje. Ovire (walls) ostanejo, ker se ne spreminjajo.
+4. Seek (sovražnik, ki lovi igralca) in inventory nista bila dodana, ker sta za kasneje.
+
+Priprava na teden 7:
+Za val štejem, ko je arena prazna: ko so vsi sovražniki uničeni, se spawna nov val z več sovražniki.

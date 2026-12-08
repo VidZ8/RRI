@@ -1,5 +1,4 @@
 import { walls } from "./config.js";
-import { aabbOverlap } from "./collision.js";
 import { world } from "./world.js";
 
 // --- Risanje --------------------------------------------------------------
@@ -17,16 +16,14 @@ export function draw() {
     ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
   }
 
-  let touchingEnemy = false;
   for (let i = 0; i < world.enemies.length; i++) {
     const e = world.enemies[i];
     ctx.fillStyle = e.flashTimer > 0 ? "#ffffff" : e.color;
     ctx.fillRect(e.x, e.y, e.w, e.h);
-    if (aabbOverlap(player, e)) touchingEnemy = true;
   }
 
   // Igralec
-  ctx.fillStyle = touchingEnemy ? "#fecaca" : player.color;
+  ctx.fillStyle = player.hurtTimer > 0 ? "#f87171" : player.color;
   ctx.fillRect(player.x, player.y, player.w, player.h);
 
   // Majhen "obraz" / smer — samo vizualni hint (opcijsko)
@@ -49,13 +46,27 @@ export function draw() {
   ctx.lineTo(world.mouse.x, world.mouse.y + 6);
   ctx.stroke();
 
-  ctx.fillStyle = "#9aa0a6";
   ctx.font = "14px system-ui, sans-serif";
   ctx.textBaseline = "top";
+  ctx.fillStyle = "#e8eaed";
+  ctx.fillText("HP", 10, 10);
+  const barX = 36;
+  const barY = 11;
+  const barW = 160;
+  const barH = 14;
+  const hpRatio = player.hp / player.maxHp;
+  ctx.fillStyle = "#2a2e35";
+  ctx.fillRect(barX, barY, barW, barH);
+  ctx.fillStyle = hpRatio > 0.4 ? "#4ade80" : "#f87171";
+  ctx.fillRect(barX, barY, barW * hpRatio, barH);
+  ctx.fillStyle = "#e8eaed";
+  ctx.fillText(player.hp + " / " + player.maxHp, barX + barW + 8, 10);
+
+  ctx.fillStyle = "#9aa0a6";
   let text = "x: " + Math.round(player.x) + "  y: " + Math.round(player.y);
   if (world.keys.shift) text += "  SPRINT";
-  ctx.fillText(text, 10, 10);
-  ctx.fillText(world.state, 10, 28);
+  ctx.fillText(text, 10, 32);
+  ctx.fillText(world.state, 10, 50);
 
   if (world.state === "PAUSED") {
     ctx.fillStyle = "rgba(15, 17, 21, 0.6)";
@@ -68,6 +79,20 @@ export function draw() {
     ctx.font = "18px system-ui, sans-serif";
     ctx.fillStyle = "#9aa0a6";
     ctx.fillText("P — nadaljuj", world.W / 2, world.H / 2 + 24);
+    ctx.textAlign = "left";
+  }
+
+  if (world.state === "GAME_OVER") {
+    ctx.fillStyle = "rgba(15, 17, 21, 0.72)";
+    ctx.fillRect(0, 0, world.W, world.H);
+    ctx.fillStyle = "#e8eaed";
+    ctx.font = "700 42px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("KONEC IGRE", world.W / 2, world.H / 2 - 16);
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.fillStyle = "#9aa0a6";
+    ctx.fillText("R — igraj znova", world.W / 2, world.H / 2 + 24);
     ctx.textAlign = "left";
   }
 }
