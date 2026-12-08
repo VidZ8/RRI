@@ -35,8 +35,8 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 |---|----------|------|---------|----------|
 | 1 | Premikanje | WASD | 320 px/s, ne gre čez rob canvasa | player se lahko gladko premika po zaslonu |
 | 2 | Streljanje | miška | krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu ali zadetku | blisk ob igralcu, zvok strela, zadeti zombi za trenutek pobeli |
-| 3 | Škoda / HP | stik z zombijem | igralec ima 3 srca, ob stiku izgubi eno, nato je 1 s nepremagljiv | zaslon utripne rdeče, srce v HUD izgine, igralec utripa |
-| 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | čez 3 s pride nov val z več in hitrejšimi zombiji | v HUD napiše številko novega vala |
+| 3 | Škoda / HP | stik z zombijem | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | HP v HUD se zmanjša, igralec utripa |
+| 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | Ko pade zadnji nasprotnik, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | v HUD napiše številko novega vala |
 | 5 | Točke | premagan nasprotnik | +10 za navadnega, +25 za hitrega | „+10“ se pokaže nad premaganim nasprotnikom, score v kotu se poveča |
 
 ## 5. Igralec
@@ -115,7 +115,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 
 | Mehanika | Kaj je rekel AI (1 stavek) | Moja razlaga (2–4 stavki) | V GDD? |
 |----------|----------------------------|---------------------------|--------|
-| Streljanje | Krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, ob zadetku zombi za trenutek pobeli in se sliši zvok strela. | Ko kklikneš levi klik iz igralca v smeri miške leti krogla ob zadetku nasprotnika ali roba izgine | da |
+| Streljanje | Krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, ob zadetku zombi za trenutek pobeli in se sliši zvok strela. | Ko kklikneš levi klik iz igralca v smeri miške leti krogla ob zadetku nasprotnika ali roba izgine | ne |
 | Škoda / HP | Igralec ima 3 srca, ob stiku z zombijem izgubi eno, nato je 1 s nepremagljiv, zaslon pa utripne rdeče. | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | da |
 | Valovi | Ko pade zadnji zombi, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | Ko premagas zadnjega nasprotnika se začne nov val, nekje na HUD ti kaže in zviša številko vala | da |
 
