@@ -1,48 +1,45 @@
-# Starter — teden 1
+# Last Stand — P16 teden 2
 
-Minimalna igriva osnova za **P16 Razvoj računalniških iger**.
-
-## Kaj že dela
-
-- Temno platno (Canvas), centrirano na strani
-- Modri pravokotnik = igralec
-- Premikanje: **W A S D**
-- Game loop z `requestAnimationFrame` in delta time
-- Igralec ne gre čez rob platna
+Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
 ## Zagon
 
-Iz mape `starter/`:
+V mapi `starter/` zaženi lokalni strežnik:
 
 ```bash
-python3 -m http.server 8080
+py -m http.server 8080
 ```
 
-Odpri brskalnik: [http://localhost:8080](http://localhost:8080)
+(na Linuxu/macOS `python3 -m http.server 8080`)
 
-(Druge možnosti: VS Code Live Server, `npx serve .` …)
+Odpri [http://localhost:8080](http://localhost:8080).
+Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne naloži JS modulov.
+
+## Kontrole
+
+| Tipka | Dejanje |
+|-------|---------|
+| W A S D ali puščice | premik |
+| Shift (drži) | sprint (×1.6) |
+
+## Kaj je novega glede na teden 1
+
+- Koda je razdeljena v `js/` (`config`, `world`, `input`, `player`, `render`, `game`), kot v `demo/js/`.
+- Premikanje deluje tudi s puščicami.
+- Sprint s Shiftom: hitrost 320 px/s → 512 px/s, diagonala ostane normalizirana.
+- Debug napis zgoraj levo: pozicija igralca in "SPRINT".
 
 ## Datoteke
 
 | Datoteka | Namen |
-|----------|--------|
-| `index.html` | stran + canvas |
-| `style.css` | centiranje, temno ozadje |
-| `game.js` | logika igre |
-| `assets/` | prazno v tednu 1; sprite/zvok v **projektni fazi** (glej `../projekt/`) |
+|----------|-------|
+| `js/config.js` | števila (hitrost, sprint, velikost, barva) |
+| `js/world.js` | skupno stanje: canvas, igralec, tipke |
+| `js/input.js` | tipkovnica → `world.keys` |
+| `js/player.js` | `updatePlayer(dt)` |
+| `js/render.js` | `draw()` |
+| `js/game.js` | zagon in game loop |
 
-Tedni 2–8 nadgrajujejo **tvojo kopijo** te mape, ne predmetni `starter/` na GitHubu. Pregled: [`../TEDENSKI-NACRT.md`](../TEDENSKI-NACRT.md), vaje: [`../lab02/`](../lab02/) … [`../lab08/`](../lab08/).
+## Avtor
 
-## Naloga tedna 1
-
-1. Zaženi igro in preveri WASD.
-2. Preberi komentarje v `game.js` (slovenščina).
-3. Izpolni osnutek GDD: `../docs/GDD-predloga.md` (Zombie Survival ali Dungeon Escape).
-4. (Opcijsko) spremeni barvo ali hitrost igralca — in v enem stavku razloži, *kaj* si spremenil.
-
-## Priprava na teden 2
-
-- Kje v kodi bi dodal sovražnika (`x, y, w, h`)?
-- Uredi si Git: prvi commit “teden 1: starter teče”.
-
-Več: `../TEDENSKI-NACRT.md`, `../DIDAKTIKA-AI.md`.
+Vid Završnik
