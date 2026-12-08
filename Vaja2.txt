@@ -1,0 +1,15 @@
+Korak 1 - zakaj je W+D brez normalizacije prehiter:
+Pri W+D sta dx in dy oba 1, zato je smer (1, 1), njena dolžina pa je sqrt(2) = 1.41. Brez normalizacije bi se igralec diagonalno premikal okoli 41 % hitreje kot naravnost. Z Math.hypot izračunamo dolžino in z njo delimo dx in dy, da je dolžina vedno 1.
+
+Korak 1 - občutek hitrosti:
+Pri speed 80 je igralec prepočasen in igra deluje leno, pri 400 je težko natančno ustaviti. Ostal sem pri 320.
+
+Korak 3 - kaj je novega:
+Dodane so puščice, sprint s Shiftom (x1.6) in konstante v config.js. Igra se zdaj počuti bolj odzivno, s sprintom lahko hitro pobegneš, diagonala pa ostane enako hitra.
+
+Korak 6 - refleksija:
+Funkcija updatePlayer(dt) je zdaj v js/player.js: dx/dy se sestavi iz tipk, diagonala se normalizira s Math.hypot, premik je speed * dt, clamp pa igralca drži na platnu. Dodani so puščice in sprint s Shiftom (SPRINT_MULTIPLIER = 1.6). Sprint se uporabi šele po normalizaciji, zato tudi diagonalni sprint ni hitrejši. Igro sem zagnal in preveril, da diagonala, sprint in clamp delujejo.
+Pri W+S hkrati se dy izniči (-1 + 1 = 0), zato se igralec navpično ne premakne.
+
+Priprava na teden 3:
+dt je čas med dvema frejmoma v sekundah. Če ga ne bi omejil, bi bil dt po vrnitvi z zavihka v ozadju lahko več sekund, zato bi igralec v enem frejmu skočil zelo daleč (npr. 5 s * 320 px/s = 1600 px). Zato ga omejimo na 0.05 s.

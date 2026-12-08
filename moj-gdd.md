@@ -33,7 +33,7 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 
 | # | Mehanika | Vhod | Pravilo | Feedback |
 |---|----------|------|---------|----------|
-| 1 | Premikanje | WASD | 320 px/s, ne gre čez rob canvasa | player se lahko gladko premika po zaslonu |
+| 1 | Premikanje | WASD ali puščice, Shift za sprint | 320 px/s (sprint ×1.6 = 512 px/s), diagonala normalizirana, ne gre čez rob canvasa | player se gladko premika po zaslonu, med sprintom se izpiše "SPRINT" |
 | 2 | Streljanje | miška | krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu ali zadetku | blisk ob igralcu, zvok strela, zadeti zombi za trenutek pobeli |
 | 3 | Škoda / HP | stik z zombijem | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | HP v HUD se zmanjša, igralec utripa |
 | 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | Ko pade zadnji nasprotnik, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | v HUD napiše številko novega vala |
@@ -41,7 +41,7 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 
 ## 5. Igralec
 
-- Velikost / hitrost (začetne vrednosti):
+- Velikost / hitrost (začetne vrednosti): 32 × 32 px, 320 px/s, sprint ×1.6
 - Zdravje:
 - Orožje / cooldown:
 - Omejitve:
@@ -109,6 +109,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | Datum | Spremeba |
 |-------|----------|
 | | Prva verzija |
+| 8. 12. 2026 | Teden 2: puščice, sprint s Shiftom, številke v §4 in §5 |
 | | |
 
 ## AI refleksija (teden 1)
