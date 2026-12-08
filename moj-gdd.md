@@ -116,7 +116,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | Mehanika | Kaj je rekel AI (1 stavek) | Moja razlaga (2–4 stavki) | V GDD? |
 |----------|----------------------------|---------------------------|--------|
 | Streljanje | Krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, ob zadetku zombi za trenutek pobeli in se sliši zvok strela. | Ko kklikneš levi klik iz igralca v smeri miške leti krogla ob zadetku nasprotnika ali roba izgine | da |
-| Škoda / HP | Igralec ima 3 srca, ob stiku z zombijem izgubi eno, nato je 1 s nepremagljiv, zaslon pa utripne rdeče. | Ko nasprotnik naredi stik s igralcom, igralec igubi eno življenje ali HP | da |
+| Škoda / HP | Igralec ima 3 srca, ob stiku z zombijem izgubi eno, nato je 1 s nepremagljiv, zaslon pa utripne rdeče. | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | da |
 | Valovi | Ko pade zadnji zombi, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | Ko premagas zadnjega nasprotnika se začne nov val, nekje na HUD ti kaže in zviša številko vala | da |
 
 ---
