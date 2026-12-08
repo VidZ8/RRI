@@ -8,6 +8,9 @@ export const world = {
   state: "PLAYING",
   player: null,
   enemies: [],
+  bullets: [],
+  shotTimer: 0,
+  mouse: { x: 0, y: 0, down: false },
   // true = tipka je trenutno pritisnjena
   keys: { w: false, a: false, s: false, d: false, shift: false },
 };
@@ -18,6 +21,8 @@ export function attachCanvas(canvas) {
   world.ctx = canvas.getContext("2d");
   world.W = canvas.width;
   world.H = canvas.height;
+  world.mouse.x = world.W / 2;
+  world.mouse.y = world.H / 2;
 
   // --- Igralec --------------------------------------------------------------
   // Kasneje: sprite namesto fillRect; hitrost boš uravnaval v vajah.

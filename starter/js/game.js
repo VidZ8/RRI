@@ -9,6 +9,7 @@ import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
 import { updatePlayer } from "./player.js";
 import { spawnDummyEnemy } from "./enemies.js";
+import { shoot, updateBullets } from "./bullets.js";
 import { draw } from "./render.js";
 
 attachCanvas(document.getElementById("game"));
@@ -20,6 +21,9 @@ function update(dt) {
 
   updatePlayer(dt);
   // Kasneje (teden 4+): tukaj posodobiš tudi sovražnike in strele.
+  if (world.shotTimer > 0) world.shotTimer -= dt;
+  if (world.mouse.down && world.shotTimer <= 0) shoot();
+  updateBullets(dt);
 }
 
 // --- Game loop (delta time) -----------------------------------------------

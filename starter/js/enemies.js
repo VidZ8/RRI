@@ -7,5 +7,6 @@ export function spawnDummyEnemy() {
     w: 32,
     h: 32,
     color: "#4a7c59",
+    flashTimer: 0,
   });
 }

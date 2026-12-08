@@ -8,3 +8,7 @@ export const walls = [
   { x: 600, y: 120, w: 28, h: 180 },
   { x: 300, y: 360, w: 200, h: 28 },
 ];
+
+export const BULLET_SPEED = 640;
+export const BULLET_COOLDOWN = 0.3;
+export const BULLET_SIZE = 8;

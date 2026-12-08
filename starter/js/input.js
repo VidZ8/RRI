@@ -10,6 +10,13 @@ function dirFromKey(key) {
   return null;
 }
 
+function mouseOnCanvas(e) {
+  const canvas = world.canvas;
+  const rect = canvas.getBoundingClientRect();
+  world.mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  world.mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+}
+
 export function bindInput() {
   window.addEventListener("keydown", (e) => {
     const dir = dirFromKey(e.key);
@@ -28,5 +35,16 @@ export function bindInput() {
     const dir = dirFromKey(e.key);
     if (dir) world.keys[dir] = false;
     if (e.key === "Shift") world.keys.shift = false;
+  });
+
+  const canvas = world.canvas;
+  canvas.addEventListener("mousemove", mouseOnCanvas);
+  canvas.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    mouseOnCanvas(e);
+    world.mouse.down = true;
+  });
+  window.addEventListener("mouseup", () => {
+    world.mouse.down = false;
   });
 }

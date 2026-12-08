@@ -20,7 +20,7 @@ export function draw() {
   let touchingEnemy = false;
   for (let i = 0; i < world.enemies.length; i++) {
     const e = world.enemies[i];
-    ctx.fillStyle = e.color;
+    ctx.fillStyle = e.flashTimer > 0 ? "#ffffff" : e.color;
     ctx.fillRect(e.x, e.y, e.w, e.h);
     if (aabbOverlap(player, e)) touchingEnemy = true;
   }
@@ -33,6 +33,21 @@ export function draw() {
   ctx.fillStyle = "#93c5fd";
   ctx.fillRect(player.x + 8, player.y + 8, 6, 6);
   ctx.fillRect(player.x + 18, player.y + 8, 6, 6);
+
+  ctx.fillStyle = "#fbbf24";
+  for (let i = 0; i < world.bullets.length; i++) {
+    const b = world.bullets[i];
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+  }
+
+  ctx.strokeStyle = "#e8eaed";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(world.mouse.x - 6, world.mouse.y);
+  ctx.lineTo(world.mouse.x + 6, world.mouse.y);
+  ctx.moveTo(world.mouse.x, world.mouse.y - 6);
+  ctx.lineTo(world.mouse.x, world.mouse.y + 6);
+  ctx.stroke();
 
   ctx.fillStyle = "#9aa0a6";
   ctx.font = "14px system-ui, sans-serif";

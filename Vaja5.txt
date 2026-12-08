@@ -1,0 +1,26 @@
+Korak 1 - miška:
+world.mouse = { x, y, down } je v world.js. V input.js mousemove in mousedown poslušata na canvasu, mouseup na window (da se strel ustavi, tudi če spustiš gumb izven platna). mouseOnCanvas od e.clientX odšteje rect.left (iz getBoundingClientRect) in pomnoži s canvas.width / rect.width, enako za y.
+Test: na poziciji miške se riše križec in sovpada s kazalcem na platnu.
+
+Korak 2 - spawn:
+shoot izračuna središče igralca (x + w/2, y + h/2), razliko do miške dx, dy in dolžino z Math.hypot. dx in dy deli z dolžino, da dobi enotski vektor (vx, vy). Krogla 8 x 8 se postavi tako, da je njeno središče na središču igralca. Če je miška manj kot 1 px od središča, se ne strelja.
+Po strelu se shotTimer nastavi na BULLET_COOLDOWN (0.3 s), v update se vsak frejm zmanjša za dt, strel je mogoč, ko je <= 0.
+
+Korak 3 - update in despawn:
+updateBullets premakne vsako kroglo za vx * BULLET_SPEED * dt in vy * BULLET_SPEED * dt. Krogla se odstrani, ko zapusti platno ali zadene zid. Zanka gre od konca proti začetku, ker splice premakne naslednje elemente za eno mesto naprej in bi pri zanki od začetka naslednjo kroglo preskočil.
+Test: ob držanju miške leti več krogel hkrati, brez zmrzovanja, ker cooldown omeji na ~3 strele na sekundo.
+
+Korak 4 - ovire in dummy:
+Krogla izgine ob zidu (hitsWall, isti AABB test kot pri igralcu). Ob zadetku dummy sovražnika krogla izgine, sovražnik pa 0.1 s utripa belo. HP in točke pridejo kasneje.
+
+Korak 5 - sprememba parametra:
+Cooldown je 0.3 s (ne 0.25 s), da se ujema z GDD in strel ni preveč hiter. Hitrost krogle je 640 px/s, kar je hitreje od sprinta igralca (512 px/s), zato krogla vedno leti pred igralcem, tudi ko sprinta v smeri strela. Pri 0.1 s je streljanje kot mitraljez in igra postane prelahka, pri 0.6 s pa se zdi počasno.
+
+Refleksija:
+1. Smer: dx = miška.x - središče.x, dy = miška.y - središče.y, len = hypot(dx, dy). vx = dx / len, vy = dy / len - tako ima smer dolžino 1, hitrost pa določa samo BULLET_SPEED.
+2. Brez pretvorbe clientX bi bila miška zamaknjena za toliko, kolikor je canvas oddaljen od levega/zgornjega roba okna, zato bi krogle letele mimo kazalca.
+3. Cooldown 0.3 s, ker se ujema z GDD in da igralec ne more streljati neomejeno.
+4. Cel game.js ali Phaser nista bila uporabljena, samo shoot in updateBullets.
+
+Priprava na teden 6:
+Če bi dummy sovražnik vsak frejm odvzel HP, bi pri 60 FPS igralec izgubil 60 x škoda na sekundo (npr. 10 HP x 60 = 600 HP/s), torej bi takoj umrl. Zato je po zadetku potreben kratek čas nepremagljivosti (hurt cooldown), npr. 1 s.

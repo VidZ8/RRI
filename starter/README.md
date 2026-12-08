@@ -1,4 +1,4 @@
-# Last Stand — P16 teden 4
+# Last Stand — P16 teden 5
 
 Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
@@ -22,6 +22,8 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 | W A S D ali puščice | premik |
 | Shift (drži) | sprint (×1.6) |
 | P | pavza / nadaljuj |
+| miška | merjenje (križec) |
+| levi klik (drži) | strel proti miški, cooldown 0.3 s |
 
 ## Game loop
 
@@ -29,7 +31,14 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka v ozadju igralec ne skoči).
 `update` premika svet samo v stanju `PLAYING`, `draw` samo riše.
 
-## Kaj je novega v tednu 4
+## Kaj je novega v tednu 5
+
+- Miška v koordinatah canvasa (`mouseOnCanvas` z `getBoundingClientRect`), križec na poziciji miške.
+- Strel proti miški v `js/bullets.js`: smer od središča igralca, enotski vektor, 640 px/s.
+- Cooldown 0.3 s (`shotTimer`), krogle izginejo ob robu platna ali ob zidu.
+- Zadeti dummy sovražnik za trenutek pobeli.
+
+## Teden 4
 
 - Trki AABB v `js/collision.js`: `aabbOverlap` (detect), `moveWithWalls` (resolve po oseh: najprej x, nato y).
 - Tri ovire (zidovi) v `js/config.js`, igralec ne gre skozi in lahko drsi ob zidu.
@@ -52,12 +61,13 @@ Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka
 
 | Datoteka | Namen |
 |----------|-------|
-| `js/config.js` | števila (hitrost, sprint, velikost, barva) in ovire `walls` |
+| `js/config.js` | števila (igralec, sprint, krogle) in ovire `walls` |
 | `js/world.js` | skupno stanje: canvas, stanje igre, igralec, sovražniki, tipke |
-| `js/input.js` | tipkovnica → `world.keys` |
+| `js/input.js` | tipkovnica → `world.keys`, miška → `world.mouse` |
 | `js/player.js` | `updatePlayer(dt)` |
 | `js/collision.js` | `aabbOverlap`, `hitsWall`, `moveWithWalls`, clamp |
 | `js/enemies.js` | dummy sovražnik v `world.enemies` |
+| `js/bullets.js` | `shoot`, `updateBullets` |
 | `js/render.js` | `draw()` |
 | `js/game.js` | zagon, `update(dt)` in game loop |
 

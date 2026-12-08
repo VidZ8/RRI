@@ -34,7 +34,7 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 | # | Mehanika | Vhod | Pravilo | Feedback |
 |---|----------|------|---------|----------|
 | 1 | Premikanje | WASD ali puščice, Shift za sprint | 320 px/s (sprint ×1.6 = 512 px/s), diagonala normalizirana, ne gre čez rob canvasa | player se gladko premika po zaslonu, med sprintom se izpiše "SPRINT" |
-| 2 | Streljanje | miška | krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu ali zadetku | blisk ob igralcu, zvok strela, zadeti zombi za trenutek pobeli |
+| 2 | Streljanje | miška (merjenje) + levi klik, drži za neprekinjeno streljanje | krogla 8 × 8 px leti 640 px/s od središča igralca v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu, zidu ali zadetku | rumena krogla, križec na poziciji miške, zadeti zombi za trenutek pobeli (zvok strela kasneje) |
 | 3 | Škoda / HP | stik z zombijem | Ko nasprotnik naredi stik s igralcom, igralec igubi HP oziroma nekaj točk svojega žviljenja npr. -10 od 50 | HP v HUD se zmanjša, igralec utripa |
 | 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | Ko pade zadnji nasprotnik, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | v HUD napiše številko novega vala |
 | 5 | Točke | premagan nasprotnik | +10 za navadnega, +25 za hitrega | „+10“ se pokaže nad premaganim nasprotnikom, score v kotu se poveča |
@@ -43,7 +43,7 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 
 - Velikost / hitrost (začetne vrednosti): 32 × 32 px, 320 px/s, sprint ×1.6
 - Zdravje:
-- Orožje / cooldown:
+- Orožje / cooldown: pištola, krogla 640 px/s, cooldown 0,3 s
 - Omejitve:
 
 ## 6. Sovražniki / ovire
@@ -114,6 +114,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | 8. 12. 2026 | Teden 2: puščice, sprint s Shiftom, številke v §4 in §5 |
 | 8. 12. 2026 | Teden 3: stanje igre PLAYING / PAUSED (§8) |
 | 8. 12. 2026 | Teden 4: arena s 3 ovirami (§6), dummy sovražnik |
+| 8. 12. 2026 | Teden 5: streljanje proti miški (§4, §5) |
 | | |
 
 ## AI refleksija (teden 1)
