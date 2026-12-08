@@ -1,0 +1,38 @@
+Korak 1 - seek:
+updateEnemy(e, dt) v enemies.js izračuna vektor od središča sovražnika do središča igralca, ga deli z dolžino (Math.hypot), da dobi enotski vektor, in sovražnika premakne za e.speed * dt v tej smeri. Premik gre skozi moveWithWalls, enako kot pri igralcu. Če je len == 0 (sovražnik je točno na igralcu), se smer ne deli in je premik 0.
+update v game.js v stanju PLAYING kliče updateEnemy za vsakega sovražnika. Če med tem igralec umre, se zanka ustavi.
+Test: ko stojim pri miru, pridejo do mene; ko se odmaknem, mi sledijo. Ob zidu se ustavijo ali drsijo ob njem (ni pathfindinga - zapisano v README).
+
+Korak 2 - dva tipa:
+KINDS v config.js:
+- walker: 32 x 32, 60 px/s, 2 HP, zelen, 10 točk
+- runner: 22 x 22, 150 px/s, 1 HP, rdeč, 25 točk
+spawnWave(n): 2 + n walkerjev, od vala 2 še n - 1 runnerjev. Vsak val so vsi 5 % hitrejši (WAVE_SPEEDUP).
+Nad walkerjem je palica HP (maxHp > 1), runner je nima. Tipa se ločita takoj: velik zelen počasen proti majhnemu rdečemu hitremu.
+GDD §6 tabela je izpolnjena.
+
+Korak 3 - stabilizacija (checklist skupne baze):
+[x] Premik + clamp / ovire
+[x] Loop + dt + state
+[x] Strel proti miški
+[x] HP, hurtTimer, GAME_OVER, R -> resetGame
+[x] Score, valovi, HUD
+[x] Seek + 2 tipa
+[x] Brez napak v konzoli (F12) po nekaj minutah igre do vala 4
+Popravek: v tednu 7 so sovražniki imeli eno velikost; spawn zdaj uporablja velikost tipa, da tudi runner ne pade v zid.
+
+Korak 4 - README:
+README ima zagon, kontrole, "kako igrati", opis teden 8 baze in znane omejitve (ni pathfindinga, zombiji se prekrivajo, ni zvoka/menija/spritov).
+
+Korak 5 - številke in meta:
+Runner ima 150 px/s in 1 HP, walker 60 px/s in 2 HP. Igralec (320 px/s) je še vedno hitrejši od obeh, runner pa je 2.5-krat hitrejši od walkerja in pride do igralca prvi. Zato je runnerja smiselno ubiti prvega: en zadetek je dovolj in prinese 25 točk. Walkerja lahko pustiš za kasneje, ker je počasen, a rabi dva zadetka. Če bi bil runner hitrejši od igralca (nad 320 px/s), mu ne bi mogel ubežati brez sprinta, kar bi bilo za prve valove pretežko.
+
+Refleksija:
+1. Seek: smer = (igralec - sovražnik) / dolžina, premik = smer * hitrost * dt.
+2. Walker: 60 px/s, 2 HP, 10 točk. Runner: 150 px/s, 1 HP, 25 točk.
+3. Šepa: zombiji se ob zidu zataknejo (ni pathfindinga) in se med sabo prekrivajo. Tega ne bom popravljal v bazi; če bo potrebno, pride v projekt.
+4. Odločitev: glej korak 6.
+
+Korak 6 - prehod v projekt:
+1. Nadgradil bom to bazo (pot A iz projekt/BRIEF.md).
+2. Obdržal bom game loop z dt in stanji, input (tipkovnica in miška), AABB trke z moveWithWalls in entitete (igralec, sovražniki, krogle) z valovi.

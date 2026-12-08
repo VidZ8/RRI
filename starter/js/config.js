@@ -5,10 +5,11 @@ export const SPRINT_MULTIPLIER = 1.6;
 export const PLAYER_MAX_HP = 50;
 export const CONTACT_DAMAGE = 10;
 export const HURT_COOLDOWN = 1.0;
-export const ENEMY_SIZE = 32;
-export const ENEMY_HP = 2;
-export const ENEMY_COLOR = "#4a7c59";
-export const POINTS_PER_KILL = 10;
+export const KINDS = {
+  walker: { w: 32, h: 32, speed: 60, hp: 2, color: "#4a7c59", points: 10 },
+  runner: { w: 22, h: 22, speed: 150, hp: 1, color: "#d44545", points: 25 },
+};
+export const WAVE_SPEEDUP = 0.05;
 export const WAVE_DELAY = 3;
 
 export const walls = [

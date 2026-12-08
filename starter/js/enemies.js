@@ -1,18 +1,11 @@
-import {
-  CONTACT_DAMAGE,
-  ENEMY_COLOR,
-  ENEMY_HP,
-  ENEMY_SIZE,
-  HURT_COOLDOWN,
-  POINTS_PER_KILL,
-} from "./config.js";
-import { aabbOverlap, hitsWall } from "./collision.js";
+import { CONTACT_DAMAGE, HURT_COOLDOWN, KINDS, WAVE_SPEEDUP } from "./config.js";
+import { aabbOverlap, hitsWall, moveWithWalls } from "./collision.js";
 import { world } from "./world.js";
 
-function randomEdgeSpot() {
+function randomEdgeSpot(size) {
   const margin = 10;
-  const maxX = world.W - ENEMY_SIZE - margin;
-  const maxY = world.H - ENEMY_SIZE - margin;
+  const maxX = world.W - size - margin;
+  const maxY = world.H - size - margin;
   const side = Math.floor(Math.random() * 4);
   if (side === 0) return { x: margin + Math.random() * (maxX - margin), y: margin };
   if (side === 1) return { x: margin + Math.random() * (maxX - margin), y: maxY };
@@ -31,23 +24,26 @@ function isFreeSpot(box) {
   return Math.hypot(dx, dy) > 140;
 }
 
-function spawnEnemy() {
-  let spot = randomEdgeSpot();
+function spawnEnemy(kind, wave) {
+  const spec = KINDS[kind];
+  let spot = randomEdgeSpot(spec.w);
   for (let tries = 0; tries < 30; tries++) {
-    const box = { x: spot.x, y: spot.y, w: ENEMY_SIZE, h: ENEMY_SIZE };
+    const box = { x: spot.x, y: spot.y, w: spec.w, h: spec.h };
     if (isFreeSpot(box)) break;
-    spot = randomEdgeSpot();
+    spot = randomEdgeSpot(spec.w);
   }
 
   world.enemies.push({
+    kind: kind,
     x: spot.x,
     y: spot.y,
-    w: ENEMY_SIZE,
-    h: ENEMY_SIZE,
-    color: ENEMY_COLOR,
-    hp: ENEMY_HP,
-    maxHp: ENEMY_HP,
-    points: POINTS_PER_KILL,
+    w: spec.w,
+    h: spec.h,
+    speed: spec.speed * (1 + WAVE_SPEEDUP * (wave - 1)),
+    color: spec.color,
+    hp: spec.hp,
+    maxHp: spec.hp,
+    points: spec.points,
     flashTimer: 0,
   });
 }
@@ -56,20 +52,29 @@ function spawnEnemy() {
 export function spawnWave(n) {
   world.wave = n;
   world.enemies = [];
-  const count = 2 + n;
-  for (let i = 0; i < count; i++) spawnEnemy();
+  const walkers = 2 + n;
+  const runners = n > 1 ? n - 1 : 0;
+  for (let i = 0; i < walkers; i++) spawnEnemy("walker", n);
+  for (let i = 0; i < runners; i++) spawnEnemy("runner", n);
 }
 
-export function updateEnemies() {
+export function updateEnemy(e, dt) {
   const player = world.player;
-  for (let i = 0; i < world.enemies.length; i++) {
-    if (aabbOverlap(player, world.enemies[i]) && player.hurtTimer <= 0) {
-      player.hp -= CONTACT_DAMAGE;
-      player.hurtTimer = HURT_COOLDOWN;
-      if (player.hp <= 0) {
-        player.hp = 0;
-        world.state = "GAME_OVER";
-      }
+  let dx = player.x + player.w / 2 - (e.x + e.w / 2);
+  let dy = player.y + player.h / 2 - (e.y + e.h / 2);
+  const len = Math.hypot(dx, dy);
+  if (len > 0) {
+    dx /= len;
+    dy /= len;
+  }
+  moveWithWalls(e, dx * e.speed * dt, dy * e.speed * dt);
+
+  if (aabbOverlap(player, e) && player.hurtTimer <= 0) {
+    player.hp -= CONTACT_DAMAGE;
+    player.hurtTimer = HURT_COOLDOWN;
+    if (player.hp <= 0) {
+      player.hp = 0;
+      world.state = "GAME_OVER";
     }
   }
 }

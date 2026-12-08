@@ -8,7 +8,7 @@
 import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
 import { resetPlayer, updatePlayer } from "./player.js";
-import { spawnWave, updateEnemies } from "./enemies.js";
+import { spawnWave, updateEnemy } from "./enemies.js";
 import { WAVE_DELAY } from "./config.js";
 import { shoot, updateBullets } from "./bullets.js";
 import { draw } from "./render.js";
@@ -37,7 +37,10 @@ function update(dt) {
   if (world.shotTimer > 0) world.shotTimer -= dt;
   if (world.mouse.down && world.shotTimer <= 0) shoot();
   updateBullets(dt);
-  updateEnemies();
+  for (let i = 0; i < world.enemies.length; i++) {
+    updateEnemy(world.enemies[i], dt);
+    if (world.state !== "PLAYING") return;
+  }
 
   if (world.enemies.length === 0) {
     world.waveTimer += dt;
