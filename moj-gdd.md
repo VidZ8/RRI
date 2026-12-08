@@ -1,0 +1,124 @@
+# Game Design Document — predloga (P16)
+
+Izpolni med tednom 1 in dopolnjuj skozi semester.  
+Tedni 01–08 (skupna baza): **Top-down Zombie Survival** (alternativa: **Dungeon Escape**).  
+Projektna faza: **lastna igra** — posodobi ta GDD (ali naredi novega), da se ujema s tem, kar res oddajaš.
+
+---
+
+## 1. Osnovni podatki
+
+| Polje | Vsebina |
+|-------|---------|
+| Naslov igre | Last Stand |
+| Avtor / ekipa | Vid Završnik |
+| Žanr | top-down survival |
+| Platforma | brskalnik (HTML5 Canvas + JS) |
+| Ciljna dolžina ene seje | npr. 3–10 min |
+| Datum / verzija GDD | v0.1 |
+
+## 2. Elevator pitch (2–3 stavki)
+
+Top-down Survival Game: premikaš se z WASD, ciljaš z miško in preživiš čim več valov nasprotnikov. Igra je kratka, hitra in pri vsakem poskusu se ti beleži score.
+
+## 3. Fantazija / tema
+
+- Svet in ton (npr. mesto ponoči, podzemlje …):
+- Referenčne igre (2–3):
+- Zakaj Canvas / ta sklop mehanik ustreza temi:
+
+## 4. Jedrne mehanike
+
+Za vsako mehaniko: **vhod → pravilo → feedback**.
+
+| # | Mehanika | Vhod | Pravilo | Feedback |
+|---|----------|------|---------|----------|
+| 1 | Premikanje | WASD | 320 px/s, ne gre čez rob canvasa | player se lahko gladko premika po zaslonu |
+| 2 | Streljanje | miška | krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu ali zadetku | blisk ob igralcu, zvok strela, zadeti zombi za trenutek pobeli |
+| 3 | Škoda / HP | stik z zombijem | igralec ima 3 srca, ob stiku izgubi eno, nato je 1 s nepremagljiv | zaslon utripne rdeče, srce v HUD izgine, igralec utripa |
+| 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | čez 3 s pride nov val z več in hitrejšimi zombiji | v HUD napiše številko novega vala |
+| 5 | Točke | premagan nasprotnik | +10 za navadnega, +25 za hitrega | „+10“ se pokaže nad premaganim nasprotnikom, score v kotu se poveča |
+
+## 5. Igralec
+
+- Velikost / hitrost (začetne vrednosti):
+- Zdravje:
+- Orožje / cooldown:
+- Omejitve:
+
+## 6. Sovražniki / ovire
+
+| Tip | Vedenje | HP | Hitrost | Nagrada (score) |
+|-----|---------|----|--------|-----------------|
+| walker | sledi | | | |
+| runner | sledi hitro | | | |
+| *(opcijsko)* | | | | |
+
+Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
+
+## 7. Napredek in težavnost
+
+- Score:
+- Valovi / sobe:
+- Kako se otežuje:
+- Win condition (če obstaja) / lose condition: ko izgubiš vsa 3 srca, se igra konča in prikaže dosežen score
+
+## 8. Stanja igre
+
+- `MENU` → `PLAYING` → `GAME_OVER` (in morebiti `PAUSE`):
+- Kaj vidi igralec v vsakem stanju:
+
+## 9. UI / HUD
+
+- Med igro (HP, score, val …):
+- Meni / game over:
+- Dostopnost (kontrast, velikost besedila):
+
+## 10. Asseti
+
+| Asset | Opis | Vir / licenca | Status |
+|-------|------|---------------|--------|
+| sprite igralec | | | |
+| sprite sovražnik | | | |
+| SFX strel | | | |
+| … | | | |
+
+## 11. Tehnični okvir
+
+- Datoteke: `index.html`, `style.css`, `game.js`, `assets/`
+- Brez Phaser / Three.js (dogovor predmeta)
+- Znane omejitve:
+
+## 12. Lastna igra (projektna faza)
+
+Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. Glej `projekt/BRIEF.md`.
+
+- Izhodišče: baza tedna 8 / nova Canvas igra:
+- Ideja / pitch:
+- Zakaj je doable v preostanku semestra:
+- Merilo “končano” (vertical slice + demo):
+- Asseti (sprite/zvok, vir, licenca):
+
+## 13. Tveganja in plan B
+
+- Kaj lahko odpade, če zmanjka časa:
+- Minimalni igrivi rez (MVP):
+
+## 14. Dnevnik sprememb GDD
+
+| Datum | Spremeba |
+|-------|----------|
+| | Prva verzija |
+| | |
+
+## AI refleksija (teden 1)
+
+| Mehanika | Kaj je rekel AI (1 stavek) | Moja razlaga (2–4 stavki) | V GDD? |
+|----------|----------------------------|---------------------------|--------|
+| Streljanje | Krogla leti v smeri kazalca, med streli je 0,3 s cooldowna, ob zadetku zombi za trenutek pobeli in se sliši zvok strela. | Ko kklikneš levi klik iz igralca v smeri miške leti krogla ob zadetku nasprotnika ali roba izgine | da |
+| Škoda / HP | Igralec ima 3 srca, ob stiku z zombijem izgubi eno, nato je 1 s nepremagljiv, zaslon pa utripne rdeče. | Ko nasprotnik naredi stik s igralcom, igralec igubi eno življenje ali HP | da |
+| Valovi | Ko pade zadnji zombi, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | Ko premagas zadnjega nasprotnika se začne nov val, nekje na HUD ti kaže in zviša številko vala | da |
+
+---
+
+*Oddaja: ta GDD + povezava do repozitorija. Posodobi pred demom lastne igre (`projekt/`).*

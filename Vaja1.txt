@@ -1,0 +1,3 @@
+dt je cas oziroma koliko casa je minilo od prejsnjega frejma do trenutnega v sekundah. mnozi se s speed zato da se igralec vsako sekundo premakne za 220 pixlov namesto da bi se usak frame
+
+spremeniu sm barvo playerja in hitrost. V igri je kocka oz. player drugacne barve in se premika hitreje.
