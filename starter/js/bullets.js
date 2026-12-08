@@ -42,6 +42,17 @@ export function updateBullets(dt) {
     for (let j = 0; j < enemies.length; j++) {
       if (!aabbOverlap(b, enemies[j])) continue;
       enemies[j].flashTimer = 0.1;
+      enemies[j].hp -= 1;
+      if (enemies[j].hp <= 0) {
+        world.score += enemies[j].points;
+        world.popups.push({
+          x: enemies[j].x + enemies[j].w / 2,
+          y: enemies[j].y,
+          text: "+" + enemies[j].points,
+          timer: 0.8,
+        });
+        enemies.splice(j, 1);
+      }
       bullets.splice(i, 1);
       break;
     }
@@ -49,5 +60,12 @@ export function updateBullets(dt) {
 
   for (let j = 0; j < enemies.length; j++) {
     if (enemies[j].flashTimer > 0) enemies[j].flashTimer -= dt;
+  }
+
+  for (let k = world.popups.length - 1; k >= 0; k--) {
+    const p = world.popups[k];
+    p.timer -= dt;
+    p.y -= 30 * dt;
+    if (p.timer <= 0) world.popups.splice(k, 1);
   }
 }

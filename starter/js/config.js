@@ -5,6 +5,11 @@ export const SPRINT_MULTIPLIER = 1.6;
 export const PLAYER_MAX_HP = 50;
 export const CONTACT_DAMAGE = 10;
 export const HURT_COOLDOWN = 1.0;
+export const ENEMY_SIZE = 32;
+export const ENEMY_HP = 2;
+export const ENEMY_COLOR = "#4a7c59";
+export const POINTS_PER_KILL = 10;
+export const WAVE_DELAY = 3;
 
 export const walls = [
   { x: 140, y: 150, w: 200, h: 28 },

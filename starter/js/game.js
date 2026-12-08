@@ -8,7 +8,8 @@
 import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
 import { resetPlayer, updatePlayer } from "./player.js";
-import { spawnDummyEnemy, updateEnemies } from "./enemies.js";
+import { spawnWave, updateEnemies } from "./enemies.js";
+import { WAVE_DELAY } from "./config.js";
 import { shoot, updateBullets } from "./bullets.js";
 import { draw } from "./render.js";
 
@@ -17,8 +18,11 @@ function resetGame() {
   world.bullets = [];
   world.enemies = [];
   world.shotTimer = 0;
+  world.score = 0;
+  world.popups = [];
+  world.waveTimer = 0;
   world.state = "PLAYING";
-  spawnDummyEnemy();
+  spawnWave(1);
 }
 
 attachCanvas(document.getElementById("game"));
@@ -34,6 +38,14 @@ function update(dt) {
   if (world.mouse.down && world.shotTimer <= 0) shoot();
   updateBullets(dt);
   updateEnemies();
+
+  if (world.enemies.length === 0) {
+    world.waveTimer += dt;
+    if (world.waveTimer >= WAVE_DELAY) {
+      world.waveTimer = 0;
+      spawnWave(world.wave + 1);
+    }
+  }
 }
 
 // --- Game loop (delta time) -----------------------------------------------

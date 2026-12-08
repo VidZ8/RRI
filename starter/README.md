@@ -1,4 +1,4 @@
-# Last Stand — P16 teden 6
+# Last Stand — P16 teden 7
 
 Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
@@ -32,7 +32,14 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka v ozadju igralec ne skoči).
 `update` premika svet samo v stanju `PLAYING`, `draw` samo riše.
 
-## Kaj je novega v tednu 6
+## Kaj je novega v tednu 7
+
+- Sovražniki imajo 2 HP; ob uničenju +10 točk in napis "+10" nad njimi.
+- Valovi: val n ima 2 + n sovražnikov na robu platna (ne v zidu, ne blizu igralca). Ko je arena prazna, čez 3 s pride naslednji val.
+- HUD zgoraj levo: palica HP, točke, val. Med valovi odštevanje, ob koncu igre končne točke.
+- R ponastavi tudi točke in val.
+
+## Teden 6
 
 - Igralec ima 50 HP, palica HP zgoraj levo se ob zadetku skrajša.
 - Stik s sovražnikom odvzame 10 HP, nato je igralec 1 s nepremagljiv (`hurtTimer`) in obarvan rdeče.
@@ -74,8 +81,8 @@ Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka
 | `js/input.js` | tipkovnica → `world.keys`, miška → `world.mouse` |
 | `js/player.js` | `resetPlayer`, `updatePlayer(dt)`, `hurtTimer` |
 | `js/collision.js` | `aabbOverlap`, `hitsWall`, `moveWithWalls`, clamp |
-| `js/enemies.js` | dummy sovražnik, škoda ob stiku (`updateEnemies`) |
-| `js/bullets.js` | `shoot`, `updateBullets` |
+| `js/enemies.js` | `spawnWave(n)`, škoda ob stiku (`updateEnemies`) |
+| `js/bullets.js` | `shoot`, `updateBullets`, zadetek in točke |
 | `js/render.js` | `draw()` |
 | `js/game.js` | `resetGame`, `update(dt)` in game loop |
 

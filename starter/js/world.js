@@ -8,6 +8,10 @@ export const world = {
   enemies: [],
   bullets: [],
   shotTimer: 0,
+  score: 0,
+  popups: [],
+  wave: 0,
+  waveTimer: 0,
   mouse: { x: 0, y: 0, down: false },
   // true = tipka je trenutno pritisnjena
   keys: { w: false, a: false, s: false, d: false, shift: false },

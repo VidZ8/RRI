@@ -36,8 +36,8 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 | 1 | Premikanje | WASD ali puščice, Shift za sprint | 320 px/s (sprint ×1.6 = 512 px/s), diagonala normalizirana, ne gre čez rob canvasa | player se gladko premika po zaslonu, med sprintom se izpiše "SPRINT" |
 | 2 | Streljanje | miška (merjenje) + levi klik, drži za neprekinjeno streljanje | krogla 8 × 8 px leti 640 px/s od središča igralca v smeri kazalca, med streli je 0,3 s cooldowna, krogla izgine ob robu, zidu ali zadetku | rumena krogla, križec na poziciji miške, zadeti zombi za trenutek pobeli (zvok strela kasneje) |
 | 3 | Škoda / HP | stik z zombijem | igralec ima 50 HP, ob stiku izgubi 10 HP, nato je 1 s nepremagljiv (`HURT_COOLDOWN`) | palica HP v HUD se skrajša (pod 40 % postane rdeča), igralec je med nepremagljivostjo rdeč |
-| 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | Ko pade zadnji nasprotnik, čez 3 s pride nov val z več in hitrejšimi zombiji, prikaže se velik napis „Val 3“ z odštevanjem. | v HUD napiše številko novega vala |
-| 5 | Točke | premagan nasprotnik | +10 za navadnega, +25 za hitrega | „+10“ se pokaže nad premaganim nasprotnikom, score v kotu se poveča |
+| 4 | Valovi / napredek | ko premagamo zadnjega nasprotnika | ko je arena prazna (`enemies.length === 0`), čez 3 s pride val n+1; val n ima 2 + n sovražnikov (val 1: 3, val 2: 4, val 3: 5 …), ki se pojavijo na robu platna, ne v zidu in ne blizu igralca | med čakanjem napis „Val 2 čez 3 s“ z odštevanjem, v HUD se zviša številka vala |
+| 5 | Točke | premagan nasprotnik | sovražnik ima 2 HP (2 zadetka), ob uničenju +10 točk (`POINTS_PER_KILL`); hitrejši tip (+25) pride v tednu 8 | „+10“ se pokaže nad premaganim nasprotnikom, score v HUD se poveča |
 
 ## 5. Igralec
 
@@ -50,7 +50,7 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 
 | Tip | Vedenje | HP | Hitrost | Nagrada (score) |
 |-----|---------|----|--------|-----------------|
-| walker | sledi | | | |
+| walker | zaenkrat stoji (sledenje v tednu 8) | 2 | 0 (teden 8) | 10 |
 | runner | sledi hitro | | | |
 | *(opcijsko)* | | | | |
 
@@ -60,10 +60,10 @@ Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
 
 ## 7. Napredek in težavnost
 
-- Score:
-- Valovi / sobe:
-- Kako se otežuje:
-- Win condition (če obstaja) / lose condition: ko HP pade na 0, se igra ustavi in prikaže napis "KONEC IGRE"; s tipko R začneš znova brez osvežitve strani
+- Score: +10 za vsakega uničenega sovražnika, ob R se ponastavi na 0
+- Valovi / sobe: val 1 ima 3 sovražnike, vsak naslednji enega več (2 + n); nov val 3 s po tem, ko je arena prazna
+- Kako se otežuje: več sovražnikov na val (+1 na val); v tednu 8 še hitrejši tip (runner) in sledenje igralcu
+- Win condition (če obstaja) / lose condition: zmage ni (endless survival), cilj je čim več točk in valov; lose: ko HP pade na 0, se igra ustavi in prikaže "KONEC IGRE" s končnimi točkami in valom; s tipko R začneš znova brez osvežitve strani
 
 ## 8. Stanja igre
 
@@ -72,8 +72,8 @@ Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
 
 ## 9. UI / HUD
 
-- Med igro (HP, score, val …):
-- Meni / game over:
+- Med igro (HP, score, val …): zgoraj levo na temnem pravokotniku palica HP, točke in val; med valovi odštevanje na sredini zgoraj
+- Meni / game over: "KONEC IGRE", končne točke in val, "R — igraj znova"
 - Dostopnost (kontrast, velikost besedila):
 
 ## 10. Asseti
@@ -116,6 +116,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | 8. 12. 2026 | Teden 4: arena s 3 ovirami (§6), dummy sovražnik |
 | 8. 12. 2026 | Teden 5: streljanje proti miški (§4, §5) |
 | 8. 12. 2026 | Teden 6: HP 50, škoda 10, hurt cooldown 1 s, GAME_OVER + R (§4, §5, §7) |
+| 8. 12. 2026 | Teden 7: točke, valovi (2 + n), HUD (§4, §6, §7, §9) |
 | | |
 
 ## AI refleksija (teden 1)

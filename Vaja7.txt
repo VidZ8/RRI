@@ -1,0 +1,26 @@
+Korak 1 - uničenje in score:
+Sovražnik ima hp = 2 (ENEMY_HP). V updateBullets ob trku krogle s sovražnikom krogla izgine, sovražnik izgubi 1 HP in za trenutek pobeli. Ko ima 0 HP, se odstrani iz world.enemies in world.score se poveča za POINTS_PER_KILL (10). Nad njim se za 0.8 s pokaže "+10".
+Test: dva zadetka v sovražnika - izgine, točke v HUD zrastejo za 10.
+
+Korak 2 - valovi:
+spawnWave(n) v enemies.js nastavi world.wave = n in ustvari 2 + n sovražnikov na naključnih mestih na robu platna. Mesto se zavrne, če je v zidu, na drugem sovražniku ali bližje kot 140 px od igralca.
+Pravilo: ko je world.enemies.length === 0, se čez 3 s (WAVE_DELAY) pokliče spawnWave(wave + 1). To je zapisano v komentarju nad spawnWave in v GDD.
+Val 1 ima 3 sovražnike, val 2 jih ima 4. resetGame ponastavi score, popups in pokliče spawnWave(1), ki ponastavi wave in enemies.
+
+Korak 3 - HUD:
+Zgoraj levo je temen pravokotnik, na njem palica HP (iz tedna 6), "Točke" in "Val". Palica se ob zadetku takoj skrajša, ker se riše iz player.hp. Med valovi je na sredini zgoraj "Val 2 čez 3 s". Ob GAME_OVER so na sredini končne točke in val.
+
+Korak 4 - GDD:
+Dopolnjeni §4 (valovi in točke), §6 (walker), §7 (score, valovi, težavnost, endless survival) in §9 (HUD).
+
+Korak 5 - težavnost:
+Izbral sem +1 sovražnik na val (2 + n). Pri +2 na val (npr. 1 + 2n) je val 5 že 11 sovražnikov, kar je pri sovražnikih, ki jih je treba zadeti dvakrat, prehitro pretežko. +1 na val da počasnejši, bolj enakomeren dvig težavnosti. Ker sovražniki ta teden še stojijo, je igra zdaj lahka; težavnost se bo res pokazala v tednu 8, ko bodo začeli loviti igralca.
+
+Refleksija:
+1. Nov val, ko je arena prazna, ker igralec sam določa tempo in vedno ve, kdaj je val končan.
+2. Val 1: 3 sovražniki, val 3: 5 sovražnikov (vsak 2 HP, 10 točk).
+3. Ob R se ponastavijo igralec (HP, pozicija), krogle, točke, napisi +10, val (nazaj na 1) in sovražniki, stanje gre v PLAYING.
+4. Procedural dungeon in Phaser group nista bila uporabljena, valovi so samo seznam in funkcija spawnWave.
+
+Priprava na teden 8:
+Imam premik, loop, trke, strel, HP, točke in valove. Manjka še, da sovražniki sledijo igralcu (seek, updateEnemy) in drugi tip sovražnika (runner: manjši, hitrejši, 1 HP, +25 točk, kot v GDD).
