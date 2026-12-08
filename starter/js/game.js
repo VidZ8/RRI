@@ -8,10 +8,12 @@
 import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
 import { updatePlayer } from "./player.js";
+import { spawnDummyEnemy } from "./enemies.js";
 import { draw } from "./render.js";
 
 attachCanvas(document.getElementById("game"));
 bindInput();
+spawnDummyEnemy();
 
 function update(dt) {
   if (world.state !== "PLAYING") return;

@@ -1,3 +1,5 @@
+import { walls } from "./config.js";
+import { aabbOverlap } from "./collision.js";
 import { world } from "./world.js";
 
 // --- Risanje --------------------------------------------------------------
@@ -9,8 +11,22 @@ export function draw() {
   ctx.fillStyle = "#1a1d23";
   ctx.fillRect(0, 0, world.W, world.H);
 
+  for (let i = 0; i < walls.length; i++) {
+    const wall = walls[i];
+    ctx.fillStyle = "#5c6370";
+    ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+  }
+
+  let touchingEnemy = false;
+  for (let i = 0; i < world.enemies.length; i++) {
+    const e = world.enemies[i];
+    ctx.fillStyle = e.color;
+    ctx.fillRect(e.x, e.y, e.w, e.h);
+    if (aabbOverlap(player, e)) touchingEnemy = true;
+  }
+
   // Igralec
-  ctx.fillStyle = player.color;
+  ctx.fillStyle = touchingEnemy ? "#fecaca" : player.color;
   ctx.fillRect(player.x, player.y, player.w, player.h);
 
   // Majhen "obraz" / smer — samo vizualni hint (opcijsko)

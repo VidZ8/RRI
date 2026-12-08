@@ -1,0 +1,30 @@
+Korak 1 - aabbOverlap:
+Funkcija vrne true, če se pravokotnika prekrivata hkrati po x in po y: levi rob a je levo od desnega roba b, desni rob a je desno od levega roba b, enako za zgornji in spodnji rob.
+Test v glavi: a = {x:0, y:0, w:10, h:10}, b = {x:20, y:0, w:10, h:10} -> a.x + a.w = 10 ni > 20 -> false (se ne dotikata).
+a = {x:0, y:0, w:10, h:10}, b = {x:5, y:5, w:10, h:10} -> vsi štirje pogoji držijo -> true (se prekrivata).
+
+Korak 2 - ovire:
+V config.js so 3 ovire (walls), narisane sive v render.js. moveWithWalls v collision.js najprej premakne x in, če igralec zadene zid, x premik razveljavi, nato enako za y. updatePlayer kliče moveWithWalls, clamp na rob platna ostane.
+Test: zaletel sem se v ovire z leve, desne, zgoraj in spodaj - igralec ne gre skozi. Ob zidu lahko drsi, ker se osi preverjata ločeno.
+
+Korak 3 - sovražnik:
+V enemies.js spawnDummyEnemy doda enega sovražnika {x: 720, y: 380, w: 32, h: 32} v world.enemies. Je zelen, stoji desno spodaj in se še ne premika. Ob stiku z njim igralec za trenutek posvetli (samo feedback, brez HP).
+
+Korak 4 - testni list:
+[x] Skozi oviro ne grem.
+[x] Diagonala v vogal ovire ne uide skozi špranjo, ker se x in y preverjata ločeno. Ovire so debele 28 px, največji premik v enem frejmu je 512 px/s * 0.05 s = 25.6 px, zato igralec ne more preskočiti ovire niti pri sprintu.
+[x] Sovražnik je viden vsak frejm.
+[x] Ko je PAUSED, se igralec ne premika in ne gre v zid.
+
+Korak 5 - detect vs. resolve:
+Detect pomeni samo ugotoviti, ali se dva pravokotnika prekrivata (aabbOverlap vrne true ali false). Resolve pomeni, kaj naredimo, ko trk najdemo - v moji igri premik po tisti osi razveljavimo, da igralec ostane pred zidom. Ločeno je zato, ker isti detect uporabljam tudi drugje (npr. stik s sovražnikom), kjer ne želim igralca ustaviti, ampak samo pokazati feedback. Resolve po oseh omogoča drsenje ob zidu.
+Ovire so dovolj debele (28 px), da jih igralec pri sprintu in največjem dt ne preskoči. Pri tanjših ovirah (pod ~26 px) bi lahko v enem frejmu skočil čez.
+
+Refleksija:
+1. Detect: ali se prekrivata (true/false). Resolve: popravek pozicije, ko se prekrivata.
+2. Igralec se ne lepi na vogal, ker se x in y obravnavata posebej. Pri hitrem premiku se lahko ustavi nekaj pikslov pred zidom, ker se razveljavi cel premik tistega frejma.
+3. Dummy sovražnik živi v world.enemies (ustvari ga spawnDummyEnemy v enemies.js). Nima še updateEnemy, ker je ta teden samo entiteta z x, y, w, h - hoja proti igralcu (seek) pride v tednu 8.
+4. Nič od uporabljenega ni bilo napačno; rotacija, SAT ali Phaser arcade niso bili potrebni.
+
+Priprava na teden 5:
+Koordinate miške glede na canvas dobim z canvas.getBoundingClientRect(): od e.clientX odštejem rect.left in od e.clientY rect.top. Če je canvas na strani raztegnjen, še pomnožim s canvas.width / rect.width (in enako za višino).

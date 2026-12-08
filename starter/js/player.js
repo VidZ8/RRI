@@ -1,4 +1,5 @@
 import { SPRINT_MULTIPLIER } from "./config.js";
+import { moveWithWalls } from "./collision.js";
 import { world } from "./world.js";
 
 // --- Posodobitev igralca --------------------------------------------------
@@ -26,10 +27,5 @@ export function updatePlayer(dt) {
 
   const speed = keys.shift ? player.speed * SPRINT_MULTIPLIER : player.speed;
 
-  player.x += dx * speed * dt;
-  player.y += dy * speed * dt;
-
-  // Omejitev na platno (clamp)
-  player.x = Math.max(0, Math.min(world.W - player.w, player.x));
-  player.y = Math.max(0, Math.min(world.H - player.h, player.y));
+  moveWithWalls(player, dx * speed * dt, dy * speed * dt);
 }

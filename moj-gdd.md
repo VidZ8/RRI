@@ -56,6 +56,8 @@ Za vsako mehaniko: **vhod → pravilo → feedback**.
 
 Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
 
+**Arena (mapa):** platno 800 × 450 px, rob platna je meja sveta. Na njem so 3 ovire (zidovi): vodoravni zgoraj levo (200 × 28), navpični desno (28 × 180) in vodoravni spodaj (200 × 28). Igralec skozi ovire ne gre, ob njih lahko drsi.
+
 ## 7. Napredek in težavnost
 
 - Score:
@@ -111,6 +113,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 | | Prva verzija |
 | 8. 12. 2026 | Teden 2: puščice, sprint s Shiftom, številke v §4 in §5 |
 | 8. 12. 2026 | Teden 3: stanje igre PLAYING / PAUSED (§8) |
+| 8. 12. 2026 | Teden 4: arena s 3 ovirami (§6), dummy sovražnik |
 | | |
 
 ## AI refleksija (teden 1)

@@ -1,4 +1,4 @@
-# Last Stand — P16 teden 3
+# Last Stand — P16 teden 4
 
 Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
@@ -29,7 +29,13 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka v ozadju igralec ne skoči).
 `update` premika svet samo v stanju `PLAYING`, `draw` samo riše.
 
-## Kaj je novega v tednu 3
+## Kaj je novega v tednu 4
+
+- Trki AABB v `js/collision.js`: `aabbOverlap` (detect), `moveWithWalls` (resolve po oseh: najprej x, nato y).
+- Tri ovire (zidovi) v `js/config.js`, igralec ne gre skozi in lahko drsi ob zidu.
+- Dummy sovražnik `{x, y, w, h}` v `js/enemies.js` (zelen, desno spodaj), še brez hoje. Ob stiku igralec za trenutek posvetli.
+
+## Teden 3
 
 - `update(dt)` v `js/game.js`: `loop` kliče samo `update` in `draw`.
 - Stanje igre `world.state` (`PLAYING` / `PAUSED`), izpis stanja zgoraj levo.
@@ -46,10 +52,12 @@ Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka
 
 | Datoteka | Namen |
 |----------|-------|
-| `js/config.js` | števila (hitrost, sprint, velikost, barva) |
-| `js/world.js` | skupno stanje: canvas, stanje igre, igralec, tipke |
+| `js/config.js` | števila (hitrost, sprint, velikost, barva) in ovire `walls` |
+| `js/world.js` | skupno stanje: canvas, stanje igre, igralec, sovražniki, tipke |
 | `js/input.js` | tipkovnica → `world.keys` |
 | `js/player.js` | `updatePlayer(dt)` |
+| `js/collision.js` | `aabbOverlap`, `hitsWall`, `moveWithWalls`, clamp |
+| `js/enemies.js` | dummy sovražnik v `world.enemies` |
 | `js/render.js` | `draw()` |
 | `js/game.js` | zagon, `update(dt)` in game loop |
 
