@@ -18,6 +18,10 @@ export function bindInput() {
       e.preventDefault(); // prepreči scroll strani pri tipkah
     }
     if (e.key === "Shift") world.keys.shift = true;
+    if (e.key.toLowerCase() === "p" && !e.repeat) {
+      if (world.state === "PLAYING") world.state = "PAUSED";
+      else if (world.state === "PAUSED") world.state = "PLAYING";
+    }
   });
 
   window.addEventListener("keyup", (e) => {

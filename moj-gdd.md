@@ -65,8 +65,8 @@ Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
 
 ## 8. Stanja igre
 
-- `MENU` → `PLAYING` → `GAME_OVER` (in morebiti `PAUSE`):
-- Kaj vidi igralec v vsakem stanju:
+- `MENU` → `PLAYING` → `GAME_OVER` (in morebiti `PAUSE`): zdaj obstajata `PLAYING` in `PAUSED` (tipka P); `MENU` in `GAME_OVER` prideta kasneje
+- Kaj vidi igralec v vsakem stanju: `PLAYING` — igra teče, stanje izpisano zgoraj levo; `PAUSED` — svet stoji, čez je napis "PAUZA"
 
 ## 9. UI / HUD
 
@@ -110,6 +110,7 @@ Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. G
 |-------|----------|
 | | Prva verzija |
 | 8. 12. 2026 | Teden 2: puščice, sprint s Shiftom, številke v §4 in §5 |
+| 8. 12. 2026 | Teden 3: stanje igre PLAYING / PAUSED (§8) |
 | | |
 
 ## AI refleksija (teden 1)

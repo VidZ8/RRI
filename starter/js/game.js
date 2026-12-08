@@ -5,13 +5,20 @@
  * Cilj: igralec (modri pravokotnik) + WASD + game loop.
  * Teden 2+: tukaj dodamo sovražnika, trke, strele …
  */
-import { attachCanvas } from "./world.js";
+import { attachCanvas, world } from "./world.js";
 import { bindInput } from "./input.js";
 import { updatePlayer } from "./player.js";
 import { draw } from "./render.js";
 
 attachCanvas(document.getElementById("game"));
 bindInput();
+
+function update(dt) {
+  if (world.state !== "PLAYING") return;
+
+  updatePlayer(dt);
+  // Kasneje (teden 4+): tukaj posodobiš tudi sovražnike in strele.
+}
 
 // --- Game loop (delta time) -----------------------------------------------
 let lastTime = 0;
@@ -29,8 +36,7 @@ function loop(timestamp) {
   lastTime = timestamp;
   if (dt > 0.05) dt = 0.05; // max ~20 FPS ekvivalent skoka
 
-  updatePlayer(dt);
-  // Kasneje (teden 4+): tukaj posodobiš tudi sovražnike in strele.
+  update(dt);
   draw();
 
   requestAnimationFrame(loop);

@@ -1,4 +1,4 @@
-# Last Stand — P16 teden 2
+# Last Stand — P16 teden 3
 
 Top-down zombie survival v brskalniku (HTML Canvas 2D + vanilla JS).
 
@@ -21,8 +21,21 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 |-------|---------|
 | W A S D ali puščice | premik |
 | Shift (drži) | sprint (×1.6) |
+| P | pavza / nadaljuj |
 
-## Kaj je novega glede na teden 1
+## Game loop
+
+`loop` → izračun `dt` → `update(dt)` → `draw()` → `requestAnimationFrame(loop)`.
+Uporabljam delta time; `dt` je v sekundah, max dt = 0.05 s (ob vrnitvi z zavihka v ozadju igralec ne skoči).
+`update` premika svet samo v stanju `PLAYING`, `draw` samo riše.
+
+## Kaj je novega v tednu 3
+
+- `update(dt)` v `js/game.js`: `loop` kliče samo `update` in `draw`.
+- Stanje igre `world.state` (`PLAYING` / `PAUSED`), izpis stanja zgoraj levo.
+- Pavza s tipko P: svet obstane, izpiše se "PAUZA".
+
+## Teden 2
 
 - Koda je razdeljena v `js/` (`config`, `world`, `input`, `player`, `render`, `game`), kot v `demo/js/`.
 - Premikanje deluje tudi s puščicami.
@@ -34,11 +47,11 @@ Odpiranje `index.html` neposredno (`file://`) ne dela, ker brskalnik tako ne nal
 | Datoteka | Namen |
 |----------|-------|
 | `js/config.js` | števila (hitrost, sprint, velikost, barva) |
-| `js/world.js` | skupno stanje: canvas, igralec, tipke |
+| `js/world.js` | skupno stanje: canvas, stanje igre, igralec, tipke |
 | `js/input.js` | tipkovnica → `world.keys` |
 | `js/player.js` | `updatePlayer(dt)` |
 | `js/render.js` | `draw()` |
-| `js/game.js` | zagon in game loop |
+| `js/game.js` | zagon, `update(dt)` in game loop |
 
 ## Avtor
 

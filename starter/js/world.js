@@ -5,6 +5,7 @@ export const world = {
   ctx: null,
   W: 0,
   H: 0,
+  state: "PLAYING",
   player: null,
   // true = tipka je trenutno pritisnjena
   keys: { w: false, a: false, s: false, d: false, shift: false },

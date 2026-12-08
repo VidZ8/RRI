@@ -1,0 +1,24 @@
+Korak 1 - zanka:
+requestAnimationFrame -> loop(timestamp) -> izračun dt -> update(dt) -> draw() -> spet requestAnimationFrame
+Input živi zunaj zanke: keydown/keyup listenerji v input.js samo zapišejo stanje tipk v world.keys, update ga vsak frejm prebere.
+draw najprej počisti celo platno, ker bi sicer ostale slike prejšnjih frejmov in bi igralec za sabo puščal sled.
+
+Korak 3 - delta:
+Uporabljam delta time. dt je v sekundah (timestamp je v ms, zato delim s 1000). Prvi frejm nastavi lastTime, da dt ni ogromen, zgornja meja je max dt = 0.05 s.
+Test: premikal sem se, skril zavihek za ~10 s in se vrnil. Igralec ne skoči, ker je dt omejen na 0.05 s.
+
+Korak 4 - stanje:
+world.state je "PLAYING". update ne kliče updatePlayer, če stanje ni PLAYING. Stanje se izpiše zgoraj levo. S tipko P se preklopi PLAYING <-> PAUSED, v PAUSED se svet še vedno riše, a stoji, čez je napis "PAUZA".
+
+Korak 5 - razlaga loopa:
+Razlaga loopa vrstico po vrstici je točna. V kodi sem preveril: (1) dt je v sekundah, ker se razlika timestampov deli s 1000, (2) update se kliče vsak frejm, takoj po izračunu dt, premika pa samo, ko je stanje PLAYING, (3) requestAnimationFrame je na koncu, da se naslednji frejm naroči šele, ko je trenutni posodobljen in narisan.
+Sprememba: dodana pavza s tipko P. Ko je igra v PAUSED, update takoj vrne in se igralec ne premika, draw pa še vedno riše zamrznjen svet z napisom PAVZA. Ker loop med pavzo teče naprej in lastTime se sproti posodablja, po nadaljevanju dt ni velik in igralec ne skoči.
+
+Refleksija:
+1. Uporabljam delta time, ker je za to igro dovolj preprosto in je hitrost enaka na vseh monitorjih. Fiksni korak bi bil potreben šele pri bolj natančni fiziki.
+2. Razlaga ni bila napačna.
+3. Če je dt 2 sekundi: pred popravkom bi se igralec v enem frejmu premaknil 2 * 320 = 640 px, kar je skoraj čez celo platno. Po popravku se dt omeji na 0.05 s, zato se premakne največ 0.05 * 320 = 16 px.
+4. draw ne sme spreminjati stanja igre (premikati igralca, brati tipk, spreminjati world.state), ker mora samo narisati to, kar je update že izračunal.
+
+Priprava na teden 4:
+Trk z oviro bom preveril po osi: najprej premaknem igralca po x in preverim trk (če je, ga vrnem nazaj), nato isto po y. Tako igralec ob steni lahko drsi vzdolž nje, namesto da se popolnoma ustavi.
